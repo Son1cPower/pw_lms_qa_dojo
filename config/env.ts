@@ -8,8 +8,8 @@ const { TEST_ENV } = cleanEnv(process.env, {
 
 dotenv.config({ path: path.resolve(__dirname, `../.env.${TEST_ENV}`), quiet: true });
 
-/** The LMS script `scripts/e2e-server.mjs` always uses this port. */
-const LOCAL_URL = 'http://127.0.0.1:3106';
+/** Where Playwright starts the LMS when BASE_URL is empty; `scripts/e2e-server.mjs` always uses this port. */
+const AUTOSTART_URL = 'http://127.0.0.1:3106';
 
 const vars = cleanEnv(process.env, {
   BASE_URL: url({
@@ -37,7 +37,7 @@ if (TEST_ENV !== 'local' && !vars.BASE_URL) {
 export const env = {
   ...vars,
   TEST_ENV,
-  LOCAL_URL,
-  APP_URL: vars.BASE_URL ?? LOCAL_URL,
+  AUTOSTART_URL,
+  APP_URL: vars.BASE_URL ?? AUTOSTART_URL,
   LMS_DIR: path.resolve(__dirname, '..', vars.LMS_DIR),
 };

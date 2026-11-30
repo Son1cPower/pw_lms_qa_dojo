@@ -29,7 +29,7 @@ export default defineConfig({
     : {
         command: 'node scripts/e2e-server.mjs',
         cwd: env.LMS_DIR,
-        url: `${env.LOCAL_URL}/api/health`,
+        url: `${env.AUTOSTART_URL}/api/health`,
         reuseExistingServer: !isCI,
         timeout: 60_000,
       },
