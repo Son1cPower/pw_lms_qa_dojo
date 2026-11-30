@@ -4,11 +4,8 @@ import { env } from '@config/env';
 import { buildStudent, type Credentials, type User } from '@data/users';
 import { getStorageState } from '@utils/storageState';
 
-type AuthOptions = {
-  userToLogin: Credentials | 'newStudent' | undefined;
-};
-
 type AuthFixtures = {
+  userToLogin: Credentials | 'newStudent' | undefined;
   newStudent: User;
   registeredStudent: { current?: User };
 };
@@ -24,7 +21,7 @@ async function registerStudent() {
   }
 }
 
-export const test = base.extend<AuthOptions & AuthFixtures>({
+export const test = base.extend<AuthFixtures>({
   userToLogin: [undefined, { option: true }],
 
   // eslint-disable-next-line no-empty-pattern
