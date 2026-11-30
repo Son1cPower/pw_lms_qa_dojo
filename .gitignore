@@ -1,0 +1,14 @@
+node_modules/
+.env*
+!.env.example
+
+# Application under test (checked out separately in CI)
+dojo.lms.lite-main/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/.auth/
+/.playwright-cli/

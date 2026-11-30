@@ -1,0 +1,3 @@
+# .gitignore is respected automatically.
+.claude/
+package-lock.json

@@ -1,0 +1,44 @@
+{
+  "name": "pw-lms-qa-dojo",
+  "version": "1.0.0",
+  "description": "Playwright E2E/API tests for Dojo LMS Lite",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:stage": "cross-env TEST_ENV=stage playwright test",
+    "test:integration": "cross-env TEST_ENV=integration playwright test",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "eslint . --fix && prettier --write .",
+    "check": "npm run typecheck && npm run lint && npm run format:check",
+    "lms:install": "npm ci --prefix dojo.lms.lite-main",
+    "lms:build": "npm run build --prefix dojo.lms.lite-main",
+    "lms": "npm run db:seed --prefix dojo.lms.lite-main && npm run dev --prefix dojo.lms.lite-main",
+    "format:check": "prettier --check ."
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "envalid": "^9.0.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-playwright": "^2.12.2",
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.74.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=26"
+  }
+}
