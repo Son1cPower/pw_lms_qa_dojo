@@ -23,11 +23,16 @@ Playwright tests for Dojo LMS Lite (`dojo.lms.lite-main/`, gitignored). Domain r
   `readonly locators = new <Name>PageLocators(this.page.getByRole('main'))`, tests use `app.xxxPage.locators.yyy`.
   Public action methods decorated with `@step()`.
   `expect` lives in specs (import from `@fixtures`); page URL: `readonly url = '/xxx'`; URL check: `await expect(app.xxxPage.currentPage).toHaveURL(app.xxxPage.url)`. Import and add it to `Application` (`app/index.ts`).
+- Components (parts shared by pages: header, modals) in `app/components/<Name>Component/` with the same
+  `<Name>Component.ts` + `<Name>ComponentLocators.ts` split; they extend `BaseComponent` and get their root `Locator`
+  (modal: `getByRole('dialog')`). The header is on every page: `app.xxxPage.header` (created in `BasePage`).
+- In a class, a field can't use a constructor parameter (`this.page`, `this.root`): TS2729. Fields work in subclasses
+  of `BasePage` / `BaseLocator` / `BaseComponent`; in the base class itself assign in the constructor.
 - API controllers in `app/controllers/` are thin: one method per endpoint, returns `APIResponse`, no `expect`, no `@step()` (Playwright already logs each request). They extend
   `BaseController` and call `this.get/post/put/patch/delete` (same signatures as Playwright's, `Origin` added
   automatically). Add to `Api` (`app/controllers/index.ts`).
 - Services in `app/services/` (`<Name>Service`, added to `Services` in `app/services/index.ts`) are setup actions that
-  must succeed: call controllers, `expect(...).toBeOK()`, retry 429, return data. Use them in fixtures, hooks and as
+  must succeed: call controllers, `expect(...).toBeOK()`, retry 429 (`retryOn429` from `@utils/retryOn429`), return data. Use them in fixtures, hooks and as
   test preconditions; never for the behaviour under test.
 - Specs use fixtures `app` (UI + `app.api` + `app.services`, cookies shared with the browser) or `api` + `services`
   (API only), `test.use({ userToLogin: users.student })` to start signed in. API specs live in `tests/api/`, tagged
