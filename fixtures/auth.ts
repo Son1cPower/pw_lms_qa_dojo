@@ -1,7 +1,8 @@
 import { request, test as base } from '@playwright/test';
-import { AuthController } from '@api';
+import { Api } from '@controllers';
 import { env } from '@config/env';
 import { buildStudent, type Credentials, type User } from '@data/users';
+import { AuthService } from '@services';
 import { getStorageState } from '@utils/storageState';
 
 type AuthFixtures = {
@@ -14,7 +15,7 @@ async function registerStudent() {
   const student = buildStudent();
   const api = await request.newContext({ baseURL: env.APP_URL });
   try {
-    await new AuthController(api).signUp(student);
+    await new AuthService(new Api(api)).signUp(student);
     return { student, state: await api.storageState() };
   } finally {
     await api.dispose();

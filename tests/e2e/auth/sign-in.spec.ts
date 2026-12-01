@@ -1,4 +1,4 @@
-import { test } from '@fixtures';
+import { test, expect } from '@fixtures';
 import { users } from '@data/users';
 
 test.describe('Sign in', () => {
@@ -15,7 +15,11 @@ test.describe('Sign in', () => {
       });
 
       await test.step('Dashboard greets the student', async () => {
-        await app.dashboardPage.expectGreeting(users.student.name);
+        await expect(app.dashboardPage.currentPage).toHaveURL(app.dashboardPage.url);
+        await expect(app.dashboardPage.locators.heading).toBeVisible();
+        await expect(app.dashboardPage.locators.greeting).toContainText(
+          `Вітаємо, ${users.student.name}.`,
+        );
       });
     },
   );
@@ -33,7 +37,11 @@ test.describe('Session from API login', () => {
       });
 
       await test.step('Dashboard greets the student', async () => {
-        await app.dashboardPage.expectGreeting(users.student.name);
+        await expect(app.dashboardPage.currentPage).toHaveURL(app.dashboardPage.url);
+        await expect(app.dashboardPage.locators.heading).toBeVisible();
+        await expect(app.dashboardPage.locators.greeting).toContainText(
+          `Вітаємо, ${users.student.name}.`,
+        );
       });
     },
   );
@@ -51,7 +59,11 @@ test.describe('Session from API sign-up', () => {
       });
 
       await test.step('Dashboard greets the new student', async () => {
-        await app.dashboardPage.expectGreeting(newStudent.name);
+        await expect(app.dashboardPage.currentPage).toHaveURL(app.dashboardPage.url);
+        await expect(app.dashboardPage.locators.heading).toBeVisible();
+        await expect(app.dashboardPage.locators.greeting).toContainText(
+          `Вітаємо, ${newStudent.name}.`,
+        );
       });
     },
   );

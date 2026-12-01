@@ -19,6 +19,10 @@ export default defineConfig({
   },
   projects: [
     {
+      name: 'api',
+      grep: /@api/,
+    },
+    {
       name: 'e2e-chromium',
       grep: /@e2e/,
       use: { ...devices['Desktop Chrome'] },

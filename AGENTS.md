@@ -17,11 +17,21 @@ Playwright tests for Dojo LMS Lite (`dojo.lms.lite-main/`, gitignored). Domain r
 
 ## Conventions
 
-- Page objects: one folder per page, `app/pages/<Name>Page/<Name>Page.ts` (shared base in `app/pages/BasePage.ts`); private locators, public actions and `expectXxx()` assertions, public methods
-  decorated with `@step()`. Import and add it to `Application` (`app/index.ts`).
-- API controllers in `app/api/` extend `ApiController` (adds `Origin`); add to `Api` (`app/api/index.ts`).
-- Specs use fixtures `app` (UI + `app.api`) or `api` (API only), `test.use({ userToLogin: users.student })` to start
-  signed in. Import from `@fixtures`, use `test.step`, tags in details (`{ tag: ['@e2e', '@auth'] }`).
+- Page objects: one folder per page, `app/pages/<Name>Page/<Name>Page.ts` + `<Name>PageLocators.ts` (shared bases
+  `app/pages/BasePage.ts`, `app/pages/BaseLocator.ts`); no assertions in page objects. All locators live in
+  `<Name>PageLocators` (extends `BaseLocator`, built from `this.baseLocator`); the page has
+  `readonly locators = new <Name>PageLocators(this.page.getByRole('main'))`, tests use `app.xxxPage.locators.yyy`.
+  Public action methods decorated with `@step()`.
+  `expect` lives in specs (import from `@fixtures`); page URL: `readonly url = '/xxx'`; URL check: `await expect(app.xxxPage.currentPage).toHaveURL(app.xxxPage.url)`. Import and add it to `Application` (`app/index.ts`).
+- API controllers in `app/controllers/` are thin: one method per endpoint, returns `APIResponse`, no `expect`, no `@step()` (Playwright already logs each request). They extend
+  `BaseController` and call `this.get/post/put/patch/delete` (same signatures as Playwright's, `Origin` added
+  automatically). Add to `Api` (`app/controllers/index.ts`).
+- Services in `app/services/` (`<Name>Service`, added to `Services` in `app/services/index.ts`) are setup actions that
+  must succeed: call controllers, `expect(...).toBeOK()`, retry 429, return data. Use them in fixtures, hooks and as
+  test preconditions; never for the behaviour under test.
+- Specs use fixtures `app` (UI + `app.api` + `app.services`, cookies shared with the browser) or `api` + `services`
+  (API only), `test.use({ userToLogin: users.student })` to start signed in. API specs live in `tests/api/`, tagged
+  `@api` (project `api`, no browser), and assert on the response in the test. Import from `@fixtures`, use `test.step`, tags in details (`{ tag: ['@e2e', '@auth'] }`).
   ESLint enforces the rest (`npm run check`).
 - Test titles start with a unique ID: `[E2E-0001] student signs in …` (UI) or `[API-0001] …` (API only); next
   free number via `grep -rnoE "(E2E|API)-[0-9]{4}" tests specs`. Run one test: `npx playwright test -g "E2E-0001"`.

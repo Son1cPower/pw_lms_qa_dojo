@@ -17,7 +17,8 @@ rules exactly; read the existing page objects and `fixtures/` before adding anyt
    perform each step, read refs with `snapshot` / `find`. Take locators from the "Ran Playwright code" output or
    `--raw generate-locator <ref>`, and expected values with `--raw eval "el => el.textContent" <ref>`.
    Always `close` the session at the end, even on failure.
-3. Add missing locators (private fields), actions and `expectXxx()` assertions to the page objects in `app/pages/`.
+3. Add missing locators to `<Name>PageLocators` and actions to the page objects in `app/pages/`. No assertions in
+   page objects: `expect` goes in the spec.
    Register new page objects in `Application` (`app/index.ts`) and controllers in `Api`, as `AGENTS.md` says. Put data setup
    (API calls, unique users) into fixtures/helpers, not into the spec.
 4. Write the spec to the plan's file path:

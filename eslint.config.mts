@@ -39,9 +39,8 @@ export default defineConfig(
       'playwright/no-networkidle': 'error',
       'playwright/no-wait-for-timeout': 'error',
       'playwright/no-raw-locators': 'error',
-      // Page-object assertions are named expectXxx().
-      'playwright/expect-expect': ['error', { assertFunctionPatterns: ['^expect[A-Z]'] }],
-      // Tests stay high-level: no page/locators, loops or console in specs.
+      'playwright/expect-expect': 'error',
+      // Locators come from page objects; no loops or console in specs.
       'no-restricted-syntax': [
         'error',
         {
@@ -49,9 +48,9 @@ export default defineConfig(
           message: 'Move loops into page objects or helpers.',
         },
         {
-          selector: 'NewExpression[callee.name=/(Page|Application|Api|Controller)$/]',
+          selector: 'NewExpression[callee.name=/(Page|Application|Api|Controller|Services?)$/]',
           message:
-            'Use the `app` / `api` fixtures instead of constructing page objects or controllers.',
+            'Use the `app` / `api` / `services` fixtures instead of constructing page objects, controllers or services.',
         },
         {
           selector: "MemberExpression[object.name='page']",

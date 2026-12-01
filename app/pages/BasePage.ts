@@ -1,18 +1,15 @@
-import { expect, type Page } from '@playwright/test';
-import { step } from '@utils/step';
+import type { Page } from '@playwright/test';
 
 export abstract class BasePage {
-  protected abstract get url(): string;
+  abstract readonly url: string;
 
   constructor(protected readonly page: Page) {}
 
-  @step()
-  async open(): Promise<void> {
-    await this.page.goto(this.url);
+  get currentPage(): Page {
+    return this.page;
   }
 
-  @step()
-  async expectOpened(): Promise<void> {
-    await expect(this.page).toHaveURL(new RegExp(`${this.url}$`));
+  async open() {
+    await this.page.goto(this.url);
   }
 }
