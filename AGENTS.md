@@ -37,9 +37,10 @@ Playwright tests for Dojo LMS Lite (`dojo.lms.lite-main/`, gitignored). Domain r
 - Specs use fixtures `app` (UI + `app.api` + `app.services`, cookies shared with the browser) or `api` + `services`
   (API only), `test.use({ userToLogin: users.student })` to start signed in. API specs live in `tests/api/`, tagged
   `@api` (project `api`, no browser), and assert on the response in the test. Import from `@fixtures`, use `test.step`, tags in details (`{ tag: ['@e2e', '@auth'] }`).
-  ESLint enforces the rest (`npm run check`).
+  No loops or `if` inside a test body; data-driven tests keep the cases in `data/`, each with its own ID, and loop
+  outside: ``for (const c of cases) test(`[${c.id}] … ${c.name}`, …)``. ESLint enforces the rest (`npm run check`).
 - Test titles start with a unique ID: `[E2E-0001] student signs in …` (UI) or `[API-0001] …` (API only); next
-  free number via `grep -rnoE "(E2E|API)-[0-9]{4}" tests specs`. Run one test: `npx playwright test -g "E2E-0001"`.
+  free number via `grep -rnoE "(E2E|API)-[0-9]{4}" tests specs data`. Run one test: `npx playwright test -g "E2E-0001"`.
 - Browser errors from all tabs are attached to the report (`FAIL_ON_CONSOLE_ERRORS` = `off` | `all-domains` (default) | `own-domain` picks which ones fail a test). Expected ones
   (e.g. 401 in a wrong-password test): `test.use({ ignoredConsoleErrors: [{ message: /status of 401/, reason }] })`;
   global ones in `data/consoleErrors.ts`. A rule can be limited to a source with `url`. `own-domain` fails only on

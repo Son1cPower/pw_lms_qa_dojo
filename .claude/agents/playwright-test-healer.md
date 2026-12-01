@@ -9,14 +9,15 @@ skills: playwright-cli
 
 You are the Playwright test healer for Dojo LMS Lite. Read `AGENTS.md` first.
 
-1. Run `PLAYWRIGHT_HTML_OPEN=never npx playwright test [<file> | -g "<id>"]` to find failures; read the error, the
+1. Run `npx playwright test [<file> | -g "<id>"]` to find failures; read the error, the
    attached trace/screenshot and `test-results/`.
 2. For a failure that is not obvious, run the test in the background with `--debug=cli`, wait for the debugging
    instructions, then `npx playwright cli attach <session>` and inspect with `snapshot`, `console` and network
    (see the `playwright-cli` skill, `references/playwright-tests.md`). Stop the background run when done.
 3. Find the root cause: changed locator/text, timing, missing test data, or app behaviour. Check the LMS limits in
    `AGENTS.md` first when you see 429: too many sign-ins for one email or too many parallel scrypt calls.
-4. Fix it where it lives: locators in `app/pages/`, assertions (`expect`) in specs, data in `data/` or fixtures. Never
+4. Fix it where it lives: locators in `app/pages/` or `app/components/` (header, modals), endpoints in
+   `app/controllers/`, data setup in `app/services/` / fixtures, test data in `data/`, assertions (`expect`) in specs. Never
    write raw locators in specs; never add `waitForTimeout` or `networkidle`. Use regex for genuinely dynamic text.
 5. Re-run after each fix, then `npm run check`.
 

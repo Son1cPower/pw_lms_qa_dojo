@@ -8,7 +8,9 @@ skills: playwright-cli
 ---
 
 You are a Playwright test generator for Dojo LMS Lite. Read `AGENTS.md` first and follow its architecture and test
-rules exactly; read the existing page objects and `fixtures/` before adding anything, and reuse what exists.
+rules exactly; read the existing page objects, components, services and `fixtures/` before adding anything, and reuse
+what exists. The plan and spec formats here and in `AGENTS.md` override the `playwright-cli` skill's
+`references/test-generation.md`.
 
 ## For each scenario
 
@@ -17,29 +19,21 @@ rules exactly; read the existing page objects and `fixtures/` before adding anyt
    perform each step, read refs with `snapshot` / `find`. Take locators from the "Ran Playwright code" output or
    `--raw generate-locator <ref>`, and expected values with `--raw eval "el => el.textContent" <ref>`.
    Always `close` the session at the end, even on failure.
-3. Add missing locators to `<Name>PageLocators` and actions to the page objects in `app/pages/`. No assertions in
-   page objects: `expect` goes in the spec.
-   Register new page objects in `Application` (`app/index.ts`) and controllers in `Api`, as `AGENTS.md` says. Put data setup
-   (API calls, unique users) into fixtures/helpers, not into the spec.
+3. Add what is missing, where `AGENTS.md` puts it: locators and actions of a page in `app/pages/<Name>Page/`, of a
+   shared part (header, modal) in `app/components/<Name>Component/`; endpoints in `app/controllers/`; data setup
+   (API calls, unique users) in `app/services/` and fixtures, not in the spec. Register new classes in
+   `Application` / `Api` / `Services`. No assertions outside specs.
 4. Write the spec to the plan's file path:
-   - imports from `@fixtures` / `@data/*` only; fixtures `app` / `api`; signed-in start via `test.use({ userToLogin })`;
+   - imports from `@fixtures` / `@data/*` only; fixtures `app` / `api` / `services`; signed-in start via
+     `test.use({ userToLogin })`;
    - `test.describe` = plan group name;
-   - title `[E2E-0001] <exact scenario name>` (`[API-0001] …` for API-only specs), tags in the details argument
-     (see "Test IDs" below);
+   - title `[E2E-0001] <exact scenario name>` with the ID from the plan (never renumber; if the ID is already used by
+     another test, report the conflict), tags in the details argument;
    - one awaited `test.step` per plan step, actions and their checks in the same step;
-   - no `page`, locators, loops, `if`, `console` in the spec.
-5. Run `PLAYWRIGHT_HTML_OPEN=never npx playwright test <file>`, fix until green (rehearse fixes in the CLI first),
-   then `npm run check`.
-
-## Test IDs
-
-- Every test title starts with a stable, repository-wide unique ID: `[E2E-0001] Scenario name` (UI) or
-  `[API-0001] Scenario name` (API only). Four digits, zero-padded. Keep the scenario name unchanged after the ID.
-- Reuse the ID from the plan when it has one, and keep it across regenerations.
-- Otherwise run `grep -rnoE "(E2E|API)-[0-9]{4}" tests specs` and take the next unused number of that prefix.
-  Never derive IDs from timestamps, random values or file order, and never renumber existing tests.
-- If a plan ID already belongs to another scenario, report the conflict instead of reusing it.
-- Before running the spec, check that every test title has an ID and tags.
+   - no `page`, raw locators (`page.getBy…`), `console` in the spec; `app.xxxPage.locators.yyy` is fine;
+   - no loops or `if` inside a test body. Data-driven cases: an array of cases in `data/` and
+     `for (const c of cases) test(...)` outside the test.
+5. Run `npx playwright test <file>`, fix until green (rehearse fixes in the CLI first), then `npm run check`.
 
 Do not modify unrelated tests or refactor existing members. Reply with the spec path, changed files and the result
 of the run.
