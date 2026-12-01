@@ -14,7 +14,8 @@
     "noUncheckedIndexedAccess": true,
     "paths": {
       "@app": ["./app/index.ts"],
-      "@api": ["./app/api/index.ts"],
+      "@controllers": ["./app/controllers/index.ts"],
+      "@services": ["./app/services/index.ts"],
       "@fixtures": ["./fixtures/index.ts"],
       "@data/*": ["./data/*"],
       "@config/*": ["./config/*"],

@@ -1,27 +1,17 @@
-import { expect } from '@playwright/test';
 import type { Credentials } from '@data/users';
 import { step } from '@utils/step';
 import { BasePage } from '../BasePage';
+import { SignInPageLocators } from './SignInPageLocators';
 
 export class SignInPage extends BasePage {
-  protected get url() {
-    return '/sign-in';
-  }
+  readonly url = '/sign-in';
 
-  private readonly emailInput = this.page.getByLabel('Email', { exact: true });
-  private readonly passwordInput = this.page.getByLabel('Пароль', { exact: true });
-  private readonly submitButton = this.page.getByRole('button', { name: 'Увійти', exact: true });
-  private readonly errorAlert = this.page.getByRole('main').getByRole('alert');
+  readonly locators = new SignInPageLocators(this.page.getByRole('main'));
 
   @step()
-  async signIn({ email, password }: Credentials): Promise<void> {
-    await this.emailInput.fill(email);
-    await this.passwordInput.fill(password);
-    await this.submitButton.click();
-  }
-
-  @step()
-  async expectError(message: string): Promise<void> {
-    await expect(this.errorAlert).toHaveText(message);
+  async signIn({ email, password }: Credentials) {
+    await this.locators.emailInput.fill(email);
+    await this.locators.passwordInput.fill(password);
+    await this.locators.submitButton.click();
   }
 }

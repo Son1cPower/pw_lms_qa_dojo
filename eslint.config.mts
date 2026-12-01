@@ -39,19 +39,21 @@ export default defineConfig(
       'playwright/no-networkidle': 'error',
       'playwright/no-wait-for-timeout': 'error',
       'playwright/no-raw-locators': 'error',
-      // Page-object assertions are named expectXxx().
-      'playwright/expect-expect': ['error', { assertFunctionPatterns: ['^expect[A-Z]'] }],
-      // Tests stay high-level: no page/locators, loops or console in specs.
+      'playwright/expect-expect': 'error',
+      // Locators come from page objects; no console in specs. Loops are allowed only outside test bodies
+      // (data-driven `for (const c of cases) test(...)`).
       'no-restricted-syntax': [
         'error',
         {
-          selector: 'ForStatement, ForOfStatement, ForInStatement, WhileStatement',
-          message: 'Move loops into page objects or helpers.',
+          selector:
+            "CallExpression:matches([callee.name='test'], [callee.object.name='test'][callee.property.name=/^(step|beforeEach|afterEach|beforeAll|afterAll|fixme|skip|fail|slow|only)$/]) :matches(ForStatement, ForOfStatement, ForInStatement, WhileStatement, DoWhileStatement)",
+          message:
+            'No loops inside a test; for data-driven tests loop over cases outside: for (const c of cases) test(...).',
         },
         {
-          selector: 'NewExpression[callee.name=/(Page|Application|Api|Controller)$/]',
+          selector: 'NewExpression[callee.name=/(Page|Application|Api|Controller|Services?)$/]',
           message:
-            'Use the `app` / `api` fixtures instead of constructing page objects or controllers.',
+            'Use the `app` / `api` / `services` fixtures instead of constructing page objects, controllers or services.',
         },
         {
           selector: "MemberExpression[object.name='page']",

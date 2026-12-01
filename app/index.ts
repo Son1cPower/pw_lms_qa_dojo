@@ -1,15 +1,19 @@
 import type { Page } from '@playwright/test';
-import { Api } from '@api';
+import { Api } from '@controllers';
+import { Services } from '@services';
 import { DashboardPage } from './pages/DashboardPage/DashboardPage';
 import { SignInPage } from './pages/SignInPage/SignInPage';
 
 export class Application {
   readonly api: Api;
+  readonly services: Services;
   readonly signInPage: SignInPage;
   readonly dashboardPage: DashboardPage;
 
   constructor(page: Page) {
+    // page.request shares cookies with the browser, so API calls act as the signed-in user.
     this.api = new Api(page.request);
+    this.services = new Services(this.api);
     this.signInPage = new SignInPage(page);
     this.dashboardPage = new DashboardPage(page);
   }

@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { request } from '@playwright/test';
-import { AuthController } from '@api';
+import { Api } from '@controllers';
 import { env } from '@config/env';
 import type { Credentials } from '@data/users';
+import { AuthService } from '@services';
 
 const AUTH_DIR = path.resolve(__dirname, '../.auth', env.TEST_ENV);
 
@@ -14,7 +15,7 @@ export async function getStorageState(user: Credentials): Promise<string> {
 
   const api = await request.newContext({ baseURL: env.APP_URL });
   try {
-    await new AuthController(api).signIn(user);
+    await new AuthService(new Api(api)).signIn(user);
     await api.storageState({ path: file });
   } finally {
     await api.dispose();

@@ -1,18 +1,20 @@
-import { expect, type Page } from '@playwright/test';
-import { step } from '@utils/step';
+import type { Page } from '@playwright/test';
+import { HeaderComponent } from '../components/HeaderComponent/HeaderComponent';
 
 export abstract class BasePage {
-  protected abstract get url(): string;
+  abstract readonly url: string;
 
-  constructor(protected readonly page: Page) {}
+  readonly header: HeaderComponent;
 
-  @step()
-  async open(): Promise<void> {
-    await this.page.goto(this.url);
+  constructor(protected readonly page: Page) {
+    this.header = new HeaderComponent(page.getByRole('navigation', { name: 'Головна навігація' }));
   }
 
-  @step()
-  async expectOpened(): Promise<void> {
-    await expect(this.page).toHaveURL(new RegExp(`${this.url}$`));
+  get currentPage(): Page {
+    return this.page;
+  }
+
+  async open() {
+    await this.page.goto(this.url);
   }
 }
