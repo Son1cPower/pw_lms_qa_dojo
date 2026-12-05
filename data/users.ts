@@ -8,7 +8,7 @@ export const users = {
   student: { name: 'Студент', email: env.STUDENT_EMAIL, password: env.STUDENT_PASSWORD },
 } as const satisfies Record<string, User>;
 
-export function buildStudent(): User {
+export function buildStudentData(): User {
   const id = `${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}`;
   return { name: `Student ${id}`, email: `student-${id}@dojo.test`, password: `Pass-${id}` };
 }

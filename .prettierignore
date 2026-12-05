@@ -1,3 +1,6 @@
 # .gitignore is respected automatically.
 .claude/
 package-lock.json
+
+# Application under test (own formatting)
+dojo.lms.lite-main/

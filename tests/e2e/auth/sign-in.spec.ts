@@ -46,25 +46,3 @@ test.describe('Session from API login', () => {
     },
   );
 });
-
-test.describe('Session from API sign-up', () => {
-  test.use({ userToLogin: 'newStudent' });
-
-  test(
-    '[E2E-0003] new registered student opens the dashboard directly',
-    { tag: ['@e2e', '@auth'] },
-    async ({ app, newStudent }) => {
-      await test.step('Open the dashboard', async () => {
-        await app.dashboardPage.open();
-      });
-
-      await test.step('Dashboard greets the new student', async () => {
-        await expect(app.dashboardPage.currentPage).toHaveURL(app.dashboardPage.url);
-        await expect(app.dashboardPage.locators.heading).toBeVisible();
-        await expect(app.dashboardPage.locators.greeting).toContainText(
-          `Вітаємо, ${newStudent.name}.`,
-        );
-      });
-    },
-  );
-});

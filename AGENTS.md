@@ -1,6 +1,6 @@
 # pw_lms_qa_dojo
 
-Playwright tests for Dojo LMS Lite (`dojo.lms.lite-main/`, gitignored). Domain rules and API:
+Playwright tests for Dojo LMS Lite (`dojo.lms.lite-main/`, a copy kept in this repo). Domain rules and API:
 `dojo.lms.lite-main/docs/documentation/lms.md`, `exercises.md`.
 
 ## App under test
@@ -8,7 +8,7 @@ Playwright tests for Dojo LMS Lite (`dojo.lms.lite-main/`, gitignored). Domain r
 - `TEST_ENV` = `local` (default) | `stage` | `integration` picks `.env.<TEST_ENV>` (template: `.env.example`;
   CI sets the same vars as secrets). Run: `npm test`, `npm run test:stage`, `npm run test:integration`.
 - `local` without `BASE_URL`: Playwright starts the LMS production build on `127.0.0.1:3106` with a throwaway
-  seeded DB (after LMS code changes run `npm run lms:build`); with `BASE_URL`: an already running LMS.
+  seeded DB (first run and after LMS updates: `npm run lms:setup`); with `BASE_URL`: an already running LMS.
   `stage` / `integration` require `BASE_URL`. Credentials have no defaults. Sessions are cached in `.auth/<TEST_ENV>/`.
 - Seed: `admin@dojo.test` / `Admin-demo-2026!`, `student@dojo.test` / `Student-demo-2026!`.
 - API mutations need the `Origin: <baseURL>` header; session cookie is `dojo_session`.

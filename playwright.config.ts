@@ -1,7 +1,15 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 import { env } from './config/env';
 
 const isCI = !!process.env.CI;
+
+if (!env.BASE_URL && !existsSync(path.join(env.LMS_DIR, '.next/standalone/server.js'))) {
+  throw new Error(
+    `LMS is not installed or built in ${env.LMS_DIR}. Run \`npm run lms:setup\` (again after updating the LMS).`,
+  );
+}
 
 export default defineConfig({
   testDir: './tests',

@@ -1,7 +1,7 @@
 import { request, test as base } from '@playwright/test';
 import { Api } from '@controllers';
 import { env } from '@config/env';
-import { buildStudent, type Credentials, type User } from '@data/users';
+import { buildStudentData, type Credentials, type User } from '@data/users';
 import { AuthService } from '@services';
 import { getStorageState } from '@utils/storageState';
 
@@ -12,7 +12,7 @@ type AuthFixtures = {
 };
 
 async function registerStudent() {
-  const student = buildStudent();
+  const student = buildStudentData();
   const api = await request.newContext({ baseURL: env.APP_URL });
   try {
     await new AuthService(new Api(api)).signUp(student);

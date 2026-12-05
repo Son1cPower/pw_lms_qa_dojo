@@ -1,5 +1,5 @@
 import { test, expect } from '@fixtures';
-import { buildStudent } from '@data/users';
+import { buildStudentData } from '@data/users';
 
 test.describe('API sign in', () => {
   test(
@@ -7,7 +7,7 @@ test.describe('API sign in', () => {
     { tag: ['@api', '@auth'] },
     async ({ api, services }) => {
       const student = await test.step('Register a student', async () => {
-        return services.auth.signUp(buildStudent());
+        return services.auth.signUp(buildStudentData());
       });
 
       await test.step('Sign in returns 200', async () => {
@@ -22,7 +22,7 @@ test.describe('API sign in', () => {
     { tag: ['@api', '@auth'] },
     async ({ api, services }) => {
       const student = await test.step('Register a student', async () => {
-        return services.auth.signUp(buildStudent());
+        return services.auth.signUp(buildStudentData());
       });
 
       await test.step('Sign in with a wrong password returns 401', async () => {

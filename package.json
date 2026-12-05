@@ -17,7 +17,9 @@
     "lms:install": "npm ci --prefix dojo.lms.lite-main",
     "lms:build": "npm run build --prefix dojo.lms.lite-main",
     "lms": "npm run db:seed --prefix dojo.lms.lite-main && npm run dev --prefix dojo.lms.lite-main",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "lms:setup": "npm run lms:install && npm run lms:build",
+    "postinstall": "playwright install chromium"
   },
   "author": "",
   "license": "ISC",
