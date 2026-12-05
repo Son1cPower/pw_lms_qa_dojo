@@ -8,7 +8,7 @@
     "test:ui": "playwright test --ui",
     "test:stage": "cross-env TEST_ENV=stage playwright test",
     "test:integration": "cross-env TEST_ENV=integration playwright test",
-    "report": "playwright show-report",
+    "report": "playwright show-report playwright-report/lms",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
@@ -16,10 +16,15 @@
     "check": "npm run typecheck && npm run lint && npm run format:check",
     "lms:install": "npm ci --prefix dojo.lms.lite-main",
     "lms:build": "npm run build --prefix dojo.lms.lite-main",
-    "lms": "npm run db:seed --prefix dojo.lms.lite-main && npm run dev --prefix dojo.lms.lite-main",
+    "lms": "cross-env APP_URL=http://127.0.0.1:3100 PORT=3100 npm run lms:serve",
     "format:check": "prettier --check .",
     "lms:setup": "npm run lms:install && npm run lms:build",
-    "postinstall": "playwright install chromium"
+    "postinstall": "playwright install chromium",
+    "lms:serve": "npm run db:seed --prefix dojo.lms.lite-main && npm start --prefix dojo.lms.lite-main",
+    "test:petstore": "playwright test -c playwright.petstore.config.ts",
+    "petstore:spec": "node -e \"fetch('https://petstore3.swagger.io/api/v3/openapi.json').then(r=>r.text()).then(t=>require('fs').writeFileSync('app/petstore/schemas/openapi.json',t))\" && npm run petstore:types",
+    "report:petstore": "playwright show-report playwright-report/petstore",
+    "petstore:types": "openapi-typescript app/petstore/schemas/openapi.json -o app/petstore/schemas/openapi.d.ts"
   },
   "author": "",
   "license": "ISC",
@@ -28,6 +33,7 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
+    "ajv": "^8.20.0",
     "cross-env": "^10.1.0",
     "dotenv": "^18.0.10",
     "envalid": "^9.0.0",
@@ -35,6 +41,7 @@
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-playwright": "^2.12.2",
     "jiti": "^2.7.0",
+    "openapi-typescript": "^7.13.0",
     "prettier": "^3.10.1",
     "typescript": "~6.0.0",
     "typescript-eslint": "^8.74.0"
@@ -42,5 +49,10 @@
   "private": true,
   "engines": {
     "node": ">=26"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
   }
 }

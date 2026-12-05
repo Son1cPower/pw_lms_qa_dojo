@@ -28,7 +28,7 @@ Cover happy paths, validation/negative cases, roles (guest / student / admin) an
 Every scenario must be independent, start from a blank state and create its own data (via API where possible).
 Prefer scenarios that finish in well under a minute.
 
-Give each scenario a unique ID `E2E-<4 digits>` or `API-<4 digits>`: grep `tests/`, `specs/` and `data/` and take the next free
+Give each scenario a unique ID `E2E-<4 digits>` or `API-<4 digits>`: grep `tests/` and `specs/` and take the next free
 number. Describe elements by visible role/text (Ukrainian UI text verbatim), never by snapshot refs.
 
 Save with `Write` to `specs/<feature>.plan.md` using exactly this structure (the generator reads it):
@@ -50,7 +50,7 @@ Save with `Write` to `specs/<feature>.plan.md` using exactly this structure (the
 
 #### 1.1. [E2E-0001] <Scenario name>
 
-**File:** `tests/e2e/<area>/<kebab-case-name>.spec.ts`
+**File:** `tests/lms/e2e/<area>/<kebab-case-name>.spec.ts`
 
 **Steps:**
   1. <Concrete user step>

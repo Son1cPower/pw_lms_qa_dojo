@@ -4,3 +4,5 @@ package-lock.json
 
 # Application under test (own formatting)
 dojo.lms.lite-main/
+app/petstore/schemas/openapi.json
+app/petstore/schemas/openapi.d.ts
