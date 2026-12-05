@@ -47,4 +47,5 @@ Playwright tests for Dojo LMS Lite (`dojo.lms.lite-main/`, a copy kept in this r
   errors whose source is on the `baseURL` origin; per test: `test.use({ failOnConsoleErrors: 'own-domain' })`.
 - Each test creates its own data. A test that changes a student's state (enrollments, homework, progress) uses its
   own student: fixture `newStudent` (registered via API, unique email), and `test.use({ userToLogin: 'newStudent' })`
-  to start signed in as it. Seeded `users.student` only for read-only checks.
+  to start signed in as it; it is deleted after the test via `adminServices` (worker-scoped admin API, cached
+  session). Seeded `users.student` only for read-only checks.

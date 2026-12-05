@@ -1,6 +1,6 @@
 # pw_lms_qa_dojo
 
-Playwright E2E and API tests for [Dojo LMS Lite](https://github.com/qa-senpai/dojo.lms.lite).
+Playwright E2E and API tests for Dojo LMS Lite.
 
 ## First run
 
@@ -10,19 +10,12 @@ Requires Node.js 26+ and Git.
 git clone https://github.com/Son1cPower/pw_lms_qa_dojo.git
 cd pw_lms_qa_dojo
 npm ci              # also downloads Chromium for Playwright
-npm run lms:setup   # installs and builds the LMS in dojo.lms.lite-main/
+npm run lms:setup   # installs and builds the LMS
 npm test
 ```
 
-The LMS under test is kept in this repo in `dojo.lms.lite-main/`. Playwright starts its build on
-`http://127.0.0.1:3106` with a fresh seeded database for each run. The settings for this come from `.env.local`,
-which is already in the repo.
-
-## Updating the LMS
-
-Replace the contents of `dojo.lms.lite-main/` with the new version from
-[qa-senpai/dojo.lms.lite](https://github.com/qa-senpai/dojo.lms.lite), then run `npm run lms:setup`, check that the
-tests pass and commit the folder.
+Playwright starts the LMS on `http://127.0.0.1:3106` with a fresh seeded database for each run. The settings come
+from `.env.local`, which is already in the repo.
 
 ## Commands
 

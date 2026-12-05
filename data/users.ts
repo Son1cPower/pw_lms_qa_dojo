@@ -2,6 +2,7 @@ import { env } from '@config/env';
 
 export type Credentials = { email: string; password: string };
 export type User = Credentials & { name: string };
+export type RegisteredUser = User & { id: string };
 
 export const users = {
   admin: { name: 'Адміністратор', email: env.ADMIN_EMAIL, password: env.ADMIN_PASSWORD },
