@@ -4,7 +4,7 @@ test.describe('Sign out', () => {
   test.use({ userToLogin: 'newStudent' });
 
   test(
-    '[E2E-0004] student signs out from the header',
+    '[E2E-0003] student signs out from the header',
     { tag: ['@e2e', '@auth'] },
     async ({ app, newStudent }) => {
       await test.step('Open the dashboard', async () => {

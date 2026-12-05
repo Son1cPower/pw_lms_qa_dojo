@@ -1,46 +1,62 @@
 import { request, test as base } from '@playwright/test';
 import { Api } from '@controllers';
 import { env } from '@config/env';
-import { buildStudent, type Credentials, type User } from '@data/users';
-import { AuthService } from '@services';
+import { buildStudentData, users, type Credentials, type RegisteredUser } from '@data/users';
+import { AuthService, Services } from '@services';
 import { getStorageState } from '@utils/storageState';
 
 type AuthFixtures = {
   userToLogin: Credentials | 'newStudent' | undefined;
-  newStudent: User;
-  registeredStudent: { current?: User };
+  newStudent: RegisteredUser;
+  studentToDelete: { current?: RegisteredUser };
+};
+
+type AdminFixtures = {
+  adminServices: Services;
 };
 
 async function registerStudent() {
-  const student = buildStudent();
   const api = await request.newContext({ baseURL: env.APP_URL });
   try {
-    await new AuthService(new Api(api)).signUp(student);
+    const student = await new AuthService(new Api(api)).signUp(buildStudentData());
     return { student, state: await api.storageState() };
   } finally {
     await api.dispose();
   }
 }
 
-export const test = base.extend<AuthFixtures>({
+export const test = base.extend<AuthFixtures, AdminFixtures>({
   userToLogin: [undefined, { option: true }],
 
-  // eslint-disable-next-line no-empty-pattern
-  registeredStudent: async ({}, use) => {
-    await use({});
+  adminServices: [
+    // eslint-disable-next-line no-empty-pattern
+    async ({}, use) => {
+      const storageState = await getStorageState(users.admin);
+      const api = await request.newContext({ baseURL: env.APP_URL, storageState });
+      await use(new Services(new Api(api)));
+      await api.dispose();
+    },
+    { scope: 'worker' },
+  ],
+
+  studentToDelete: async ({ adminServices }, use) => {
+    const holder: { current?: RegisteredUser } = {};
+    await use(holder);
+    if (holder.current) await adminServices.users.delete(holder.current.id);
   },
 
-  storageState: async ({ userToLogin, storageState, registeredStudent }, use) => {
+  storageState: async ({ userToLogin, storageState, studentToDelete }, use) => {
     if (userToLogin === 'newStudent') {
       const { student, state } = await registerStudent();
-      registeredStudent.current = student;
+      studentToDelete.current = student;
       await use(state);
     } else {
       await use(userToLogin ? await getStorageState(userToLogin) : storageState);
     }
   },
 
-  newStudent: async ({ storageState: _, registeredStudent }, use) => {
-    await use(registeredStudent.current ?? (await registerStudent()).student);
+  newStudent: async ({ storageState: _, studentToDelete }, use) => {
+    studentToDelete.current ??= (await registerStudent()).student;
+    await use(studentToDelete.current);
   },
 });

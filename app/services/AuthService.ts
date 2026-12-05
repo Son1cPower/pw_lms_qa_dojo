@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Api } from '@controllers';
-import type { Credentials, User } from '@data/users';
+import type { Credentials, RegisteredUser, User } from '@data/users';
 import { retryOn429 } from '@utils/retryOn429';
 import { step } from '@utils/step';
 
@@ -15,10 +15,11 @@ export class AuthService {
   }
 
   @step()
-  async signUp(user: User): Promise<User> {
+  async signUp(user: User): Promise<RegisteredUser> {
     const title = `API sign-up as ${user.email}`;
     const response = await retryOn429(() => this.api.auth.signUp(user), title);
     await expect(response, title).toBeOK();
-    return user;
+    const body = (await response.json()) as { user: { id: string } };
+    return { ...user, id: body.user.id };
   }
 }

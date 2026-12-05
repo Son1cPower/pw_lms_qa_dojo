@@ -3,9 +3,6 @@ node_modules/
 !.env.example
 !.env.local
 
-# Application under test (checked out separately in CI)
-dojo.lms.lite-main/
-
 # Playwright
 /test-results/
 /playwright-report/
