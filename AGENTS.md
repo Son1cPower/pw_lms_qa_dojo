@@ -53,14 +53,15 @@ Playwright tests for Dojo LMS Lite (`dojo.lms.lite-main/`, a copy kept in this r
   to start signed in as it; it is deleted after the test via `adminServices` (worker-scoped admin API, cached
   session). Seeded `users.student` only for read-only checks.
 
-## Petstore (public API, https://petstore.swagger.io/v2)
+## Petstore (public API, https://petstore3.swagger.io/api/v3)
 
 - Code in `app/petstore/` (`controllers/` → `PetstoreApi`, `services/` → `PetstoreServices`, `schemas/`), tests in
   `tests/petstore/` (`fixtures/`, `data/`, `api/`); imports via `@petstore/*`. Own config: `npm run test:petstore`
   (`playwright.petstore.config.ts`, no LMS needed). Same layering rules as LMS.
-- Contract: `app/petstore/schemas/swagger.json` (Swagger 2.0 snapshot, refresh with `npm run petstore:spec`).
-  Check bodies with `expect(body).toMatchSchema(responseSchema('get', '/pet/{petId}', 200))`, or
-  `definitionSchema('Pet')` where the spec has no response schema (e.g. `POST /pet` → 200).
+- Contract: `app/petstore/schemas/openapi.json` (OpenAPI 3.0 snapshot, refresh with `npm run petstore:spec`).
+  Check bodies with `expect(body).toMatchSchema(responseSchema('get', '/pet/{petId}', 200))`;
+  `componentSchema('Pet')` for a model without an operation. Types (`Pet`, `paths`) are generated into
+  `openapi.d.ts` by `openapi-typescript` (part of `petstore:spec`); never write them by hand.
 - Test IDs `[PET-0001] …`, tags `@api` + area (`@pet`, `@store`, `@user`).
 - Data is shared with the whole internet: use `newPetData` (unique id, deleted after the test), assert only on own
   records, never on whole lists.

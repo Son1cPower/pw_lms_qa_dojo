@@ -22,8 +22,9 @@
     "postinstall": "playwright install chromium",
     "lms:serve": "npm run db:seed --prefix dojo.lms.lite-main && npm start --prefix dojo.lms.lite-main",
     "test:petstore": "playwright test -c playwright.petstore.config.ts",
-    "petstore:spec": "node -e \"fetch('https://petstore.swagger.io/v2/swagger.json').then(r=>r.text()).then(t=>require('fs').writeFileSync('app/petstore/schemas/swagger.json',t))\"",
-    "report:petstore": "playwright show-report playwright-report/petstore"
+    "petstore:spec": "node -e \"fetch('https://petstore3.swagger.io/api/v3/openapi.json').then(r=>r.text()).then(t=>require('fs').writeFileSync('app/petstore/schemas/openapi.json',t))\" && npm run petstore:types",
+    "report:petstore": "playwright show-report playwright-report/petstore",
+    "petstore:types": "openapi-typescript app/petstore/schemas/openapi.json -o app/petstore/schemas/openapi.d.ts"
   },
   "author": "",
   "license": "ISC",
@@ -40,6 +41,7 @@
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-playwright": "^2.12.2",
     "jiti": "^2.7.0",
+    "openapi-typescript": "^7.13.0",
     "prettier": "^3.10.1",
     "typescript": "~6.0.0",
     "typescript-eslint": "^8.74.0"
@@ -47,5 +49,10 @@
   "private": true,
   "engines": {
     "node": ">=26"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
   }
 }

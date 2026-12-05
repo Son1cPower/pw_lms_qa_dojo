@@ -12,6 +12,7 @@ export default defineConfig(
     'blob-report/',
     '.auth/',
     '.playwright-cli/',
+    'app/petstore/schemas/openapi.d.ts',
   ]),
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,

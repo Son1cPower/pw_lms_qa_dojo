@@ -2,12 +2,12 @@ import { expect as baseExpect, test as base } from '@playwright/test';
 import { PetstoreApi } from '@petstore/controllers';
 import { PetstoreServices } from '@petstore/services';
 import { schemaErrors } from '@petstore/schemas';
-import { buildPetData, type Pet } from '@petstore/data/pets';
+import { buildPetData, type NewPet } from '@petstore/data/pets';
 
 type PetstoreFixtures = {
   api: PetstoreApi;
   services: PetstoreServices;
-  newPetData: Pet;
+  newPetData: NewPet;
 };
 
 export const test = base.extend<PetstoreFixtures>({

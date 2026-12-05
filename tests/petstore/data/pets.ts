@@ -1,15 +1,8 @@
-export type PetStatus = 'available' | 'pending' | 'sold';
+import type { Pet } from '@petstore/schemas';
 
-export type Pet = {
-  id: number;
-  name: string;
-  photoUrls: string[];
-  category?: { id: number; name: string };
-  tags?: { id: number; name: string }[];
-  status?: PetStatus;
-};
+export type NewPet = Pet & { id: number };
 
-export function buildPetData(): Pet {
+export function buildPetData(): NewPet {
   const id = Date.now() * 1000 + Math.floor(Math.random() * 1000);
   return {
     id,

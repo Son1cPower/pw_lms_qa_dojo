@@ -1,10 +1,17 @@
 import Ajv from 'ajv';
-import spec from './swagger.json';
+import spec from './openapi.json';
+import type { components, paths } from './openapi';
+
+export type Pet = components['schemas']['Pet'];
 
 type Method = 'get' | 'post' | 'put' | 'delete';
-type Definition = keyof typeof spec.definitions;
+type Path = keyof paths;
+type ComponentName = keyof components['schemas'];
+type Operation = {
+  responses: Record<string, { content?: Record<string, { schema?: unknown }> }>;
+};
 
-const SPEC_ID = 'swagger.json';
+const SPEC_ID = 'openapi.json';
 
 const ajv = new Ajv({
   strict: false,
@@ -19,19 +26,24 @@ function pointer(...segments: string[]): string {
     .join('/');
 }
 
-export function definitionSchema(name: Definition): string {
-  return `${SPEC_ID}#/${pointer('definitions', name)}`;
+export function componentSchema(name: ComponentName): string {
+  return `${SPEC_ID}#/${pointer('components', 'schemas', name)}`;
 }
 
-export function responseSchema(method: Method, path: string, status: number): string {
-  const operation = (spec.paths as Record<string, Record<string, unknown>>)[path]?.[method] as
-    { responses: Record<string, { schema?: unknown }> } | undefined;
-  if (!operation?.responses[status]?.schema) {
+export function responseSchema(
+  method: Method,
+  path: Path,
+  status: number,
+  contentType = 'application/json',
+): string {
+  const paths = spec.paths as Record<string, Record<string, Operation | undefined>>;
+  const operation = paths[path]?.[method];
+  if (!operation?.responses[status]?.content?.[contentType]?.schema) {
     throw new Error(
-      `swagger.json has no response schema for ${method.toUpperCase()} ${path} ${status}`,
+      `openapi.json has no ${contentType} schema for ${method.toUpperCase()} ${path} ${status}`,
     );
   }
-  return `${SPEC_ID}#/${pointer('paths', path, method, 'responses', String(status), 'schema')}`;
+  return `${SPEC_ID}#/${pointer('paths', path, method, 'responses', String(status), 'content', contentType, 'schema')}`;
 }
 
 export function schemaErrors(schemaRef: string, data: unknown): string | null {

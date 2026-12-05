@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
-import type { Pet } from '@petstore/data/pets';
+import type { Pet } from '@petstore/schemas';
 
 export class PetController {
   constructor(private readonly request: APIRequestContext) {}

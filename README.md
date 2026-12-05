@@ -1,6 +1,6 @@
 # pw_lms_qa_dojo
 
-Playwright E2E and API tests for Dojo LMS Lite, plus API tests for the public [Petstore](https://petstore.swagger.io).
+Playwright E2E and API tests for Dojo LMS Lite, plus API tests for the public [Petstore](https://petstore3.swagger.io).
 
 ## First run
 
@@ -41,7 +41,7 @@ Tests still start their own LMS on port 3106. To run them against this one inste
 | `npm run check`                     | types, lint and formatting                   |
 | `npm run lms`                       | run the LMS by hand on http://127.0.0.1:3100 |
 | `npm run test:petstore`             | Petstore API tests (no LMS needed)           |
-| `npm run petstore:spec`             | refresh the Petstore swagger.json snapshot   |
+| `npm run petstore:spec`             | refresh the Petstore openapi.json and types  |
 | `npm run report:petstore`           | open the last Petstore HTML report           |
 
 Project conventions are in [AGENTS.md](AGENTS.md).

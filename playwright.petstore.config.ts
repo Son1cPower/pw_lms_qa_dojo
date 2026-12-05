@@ -15,7 +15,7 @@ export default defineConfig({
   ],
   outputDir: 'test-results/petstore',
   use: {
-    baseURL: 'https://petstore.swagger.io/v2/',
+    baseURL: 'https://petstore3.swagger.io/api/v3/',
     extraHTTPHeaders: { Accept: 'application/json' },
   },
   projects: [{ name: 'petstore', grep: /@api/ }],

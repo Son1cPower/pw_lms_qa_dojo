@@ -1,5 +1,5 @@
 import { test, expect } from '@petstore/fixtures';
-import { definitionSchema, responseSchema } from '@petstore/schemas';
+import { responseSchema } from '@petstore/schemas';
 
 test.describe('Create a pet', () => {
   test(
@@ -10,7 +10,7 @@ test.describe('Create a pet', () => {
         const response = await api.pet.create(newPetData);
         expect(response.status()).toBe(200);
         const body: unknown = await response.json();
-        expect(body).toMatchSchema(definitionSchema('Pet'));
+        expect(body).toMatchSchema(responseSchema('post', '/pet', 200));
         expect(body).toEqual(newPetData);
       });
 
