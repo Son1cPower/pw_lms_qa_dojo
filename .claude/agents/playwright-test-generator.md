@@ -8,7 +8,7 @@ skills: playwright-cli
 ---
 
 You are a Playwright test generator for Dojo LMS Lite. Read `AGENTS.md` first and follow its architecture and test
-rules exactly; read the existing page objects, components, services and `fixtures/` before adding anything, and reuse
+rules exactly; read the existing page objects, components, services and `tests/lms/fixtures/` before adding anything, and reuse
 what exists. The plan and spec formats here and in `AGENTS.md` override the `playwright-cli` skill's
 `references/test-generation.md`.
 
@@ -19,9 +19,9 @@ what exists. The plan and spec formats here and in `AGENTS.md` override the `pla
    perform each step, read refs with `snapshot` / `find`. Take locators from the "Ran Playwright code" output or
    `--raw generate-locator <ref>`, and expected values with `--raw eval "el => el.textContent" <ref>`.
    Always `close` the session at the end, even on failure.
-3. Add what is missing, where `AGENTS.md` puts it: locators and actions of a page in `app/pages/<Name>Page/`, of a
-   shared part (header, modal) in `app/components/<Name>Component/`; endpoints in `app/controllers/`; data setup
-   (API calls, unique users) in `app/services/` and fixtures, not in the spec. Register new classes in
+3. Add what is missing, where `AGENTS.md` puts it: locators and actions of a page in `app/lms/pages/<Name>Page/`, of a
+   shared part (header, modal) in `app/lms/components/<Name>Component/`; endpoints in `app/lms/controllers/`; data setup
+   (API calls, unique users) in `app/lms/services/` and fixtures, not in the spec. Register new classes in
    `Application` / `Api` / `Services`. No assertions outside specs.
 4. Write the spec to the plan's file path:
    - imports from `@fixtures` / `@data/*` only; fixtures `app` / `api` / `services`; signed-in start via
@@ -31,7 +31,7 @@ what exists. The plan and spec formats here and in `AGENTS.md` override the `pla
      another test, report the conflict), tags in the details argument;
    - one awaited `test.step` per plan step, actions and their checks in the same step;
    - no `page`, raw locators (`page.getBy…`), `console` in the spec; `app.xxxPage.locators.yyy` is fine;
-   - no loops or `if` inside a test body. Data-driven cases: an array of cases in `data/` and
+   - no loops or `if` inside a test body. Data-driven cases: an array of cases in `tests/lms/data/` and
      `for (const c of cases) test(...)` outside the test.
 5. Run `npx playwright test <file>`, fix until green (rehearse fixes in the CLI first), then `npm run check`.
 

@@ -12,14 +12,18 @@ if (!env.BASE_URL && !existsSync(path.join(env.LMS_DIR, '.next/standalone/server
 }
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: './tests/lms',
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,
   workers: isCI ? 2 : 1,
   timeout: 60_000,
   expect: { timeout: 5_000 },
-  reporter: [[isCI ? 'github' : 'list'], ['html', { open: 'never' }]],
+  reporter: [
+    [isCI ? 'github' : 'list'],
+    ['html', { open: 'never', outputFolder: 'playwright-report/lms' }],
+  ],
+  outputDir: 'test-results/lms',
   use: {
     baseURL: env.APP_URL,
     trace: 'retain-on-failure',

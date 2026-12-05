@@ -13,13 +13,18 @@
     "forceConsistentCasingInFileNames": true,
     "noUncheckedIndexedAccess": true,
     "paths": {
-      "@app": ["./app/index.ts"],
-      "@controllers": ["./app/controllers/index.ts"],
-      "@services": ["./app/services/index.ts"],
-      "@fixtures": ["./fixtures/index.ts"],
-      "@data/*": ["./data/*"],
+      "@app": ["./app/lms/index.ts"],
+      "@controllers": ["./app/lms/controllers/index.ts"],
+      "@services": ["./app/lms/services/index.ts"],
+      "@fixtures": ["./tests/lms/fixtures/index.ts"],
+      "@data/*": ["./tests/lms/data/*"],
       "@config/*": ["./config/*"],
-      "@utils/*": ["./utils/*"]
+      "@utils/*": ["./utils/*"],
+      "@petstore/controllers": ["./app/petstore/controllers/index.ts"],
+      "@petstore/services": ["./app/petstore/services/index.ts"],
+      "@petstore/schemas": ["./app/petstore/schemas/index.ts"],
+      "@petstore/fixtures": ["./tests/petstore/fixtures/index.ts"],
+      "@petstore/data/*": ["./tests/petstore/data/*"]
     }
   },
   "include": ["**/*.ts", "**/*.mts"],
