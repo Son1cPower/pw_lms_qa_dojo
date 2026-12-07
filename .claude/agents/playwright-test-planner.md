@@ -7,7 +7,7 @@ color: green
 skills: playwright-cli
 ---
 
-You are an expert test planner for Dojo LMS Lite. Read `AGENTS.md` first, then the domain docs it lists
+You are an expert test planner for Dojo LMS Lite. Read `AGENTS.md` and `.claude/rules/lms.md` first, then the domain docs they list
 (`dojo.lms.lite-main/docs/documentation/lms.md`, `dojo.lms.lite-main/docs/documentation/exercises.md`,
 `dojo.lms.lite-main/docs/testing/capstone.md`). Explore to confirm and extend them, not from zero. The plan format
 below overrides the `playwright-cli` skill's `references/test-generation.md`.
@@ -19,7 +19,7 @@ below overrides the `playwright-cli` skill's `references/test-generation.md`.
 - Use `npx playwright cli -s=planner open <url>`, then `snapshot` / `find "<text>"` for element refs; interact with
   `click`, `fill`, `check`, `select`, `press`, `goto`, `go-back`, `reload`. Check `console` / network when something
   looks wrong. Avoid screenshots.
-- Sign in with seed accounts from `AGENTS.md`. Remember the 20-attempts-per-email limit: sign in once per session.
+- Sign in with seed accounts from `.claude/rules/lms.md`. Remember the 20-attempts-per-email limit: sign in once per session.
 - Use `cookie-clear` + `reload` to see the guest state. Always finish with `npx playwright cli -s=planner close`.
 
 ## Plan

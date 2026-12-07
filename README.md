@@ -44,4 +44,4 @@ Tests still start their own LMS on port 3106. To run them against this one inste
 | `npm run petstore:spec`             | refresh the Petstore openapi.json and types  |
 | `npm run report:petstore`           | open the last Petstore HTML report           |
 
-Project conventions are in [AGENTS.md](AGENTS.md).
+Project conventions are in [AGENTS.md](AGENTS.md); suite rules in `.claude/rules/`.

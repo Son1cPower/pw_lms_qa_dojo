@@ -28,5 +28,5 @@
     }
   },
   "include": ["**/*.ts", "**/*.mts"],
-  "exclude": ["node_modules", "dojo.lms.lite-main", "playwright-report", "test-results"]
+  "exclude": ["node_modules", "dojo.lms.lite-main", "sandbox", "playwright-report", "test-results"]
 }
