@@ -31,17 +31,17 @@ Tests still start their own LMS on port 3106. To run them against this one inste
 
 ## Commands
 
-| Command                             | What it does                                 |
-| ----------------------------------- | -------------------------------------------- |
-| `npm test`                          | all tests on the local LMS                   |
-| `npx playwright test -g "E2E-0001"` | one test by ID                               |
-| `npm run test:ui`                   | Playwright UI mode                           |
-| `npm run report`                    | open the last HTML report                    |
-| `npm run test:stage`                | tests against stage (needs `.env.stage`)     |
-| `npm run check`                     | types, lint and formatting                   |
-| `npm run lms`                       | run the LMS by hand on http://127.0.0.1:3100 |
-| `npm run test:petstore`             | Petstore API tests (no LMS needed)           |
-| `npm run petstore:spec`             | refresh the Petstore openapi.json and types  |
-| `npm run report:petstore`           | open the last Petstore HTML report           |
+| Command                     | What it does                                 |
+| --------------------------- | -------------------------------------------- |
+| `npm test`                  | all tests on the local LMS                   |
+| `npm test -- -g "E2E-0001"` | one LMS test by ID                           |
+| `npm run test:ui`           | Playwright UI mode                           |
+| `npm run report`            | open the last HTML report                    |
+| `npm run test:stage`        | tests against stage (needs `.env.stage`)     |
+| `npm run check`             | types, lint and formatting                   |
+| `npm run lms`               | run the LMS by hand on http://127.0.0.1:3100 |
+| `npm run test:petstore`     | Petstore API tests (no LMS needed)           |
+| `npm run petstore:spec`     | refresh the Petstore openapi.json and types  |
+| `npm run report:petstore`   | open the last Petstore HTML report           |
 
 Project conventions are in [AGENTS.md](AGENTS.md); suite rules in `.claude/rules/`.
