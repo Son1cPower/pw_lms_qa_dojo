@@ -18,7 +18,8 @@ Shared code: `utils/` (`@utils/*`: `step`, `retryOn429`, `storageState`), `confi
   (`{ tag: ['@e2e', '@auth'] }`). No loops or `if` inside a test body; data-driven tests keep the cases in the suite's
   `data/`, each with its own ID, and loop outside: ``for (const c of cases) test(`[${c.id}] … ${c.name}`, …)``.
 - Test titles start with a unique ID: `[E2E-0001]` (LMS UI), `[API-0001]` (LMS API), `[PET-0001]` (Petstore); next free
-  number via `grep -rnoE "(E2E|API|PET)-[0-9]{4}" tests specs`. Run one test: `npx playwright test -g "E2E-0001"`.
+  number via `grep -rnoE "(E2E|API|PET)-[0-9]{4}" tests specs`. Run one test: `npx playwright test -g "E2E-0001"`
+  (LMS), `npm run test:petstore -- -g "PET-0001"` (Petstore).
 - Each test creates its own data and cleans it up through a fixture; assert only on your own records.
 - `npm run check` (types, ESLint, Prettier) must pass; ESLint enforces the spec rules. Never edit generated files
   (`app/petstore/schemas/openapi.d.ts`).

@@ -42,13 +42,19 @@ Code in `app/lms/`, tests in `tests/lms/` (`api/`, `e2e/`, `fixtures/`, `data/`)
 
 - Controllers in `app/lms/controllers/` extend `BaseController` and call `this.get/post/put/patch/delete` (same
   signatures as Playwright's, `Origin` added automatically). Add to `Api` (`app/lms/controllers/index.ts`).
-- Services in `app/lms/services/` (`<Name>Service`, added to `Services` in `app/lms/services/index.ts`) retry 429 with
-  `retryOn429` from `@utils/retryOn429`.
+- Services in `app/lms/services/` (`<Name>Service`, added to `Services` in `app/lms/services/index.ts`); auth calls
+  (sign-in, sign-up) retry 429 with `retryOn429` from `@utils/retryOn429`.
+- Sessions: `getStorageState(user)` (`@utils/storageState`) signs in through a throwaway `request.newContext()`, saves
+  the cookies to `.auth/<TEST_ENV>/<email>.json` and reuses the file while `GET /dashboard` still answers 200. The
+  `storageState` fixture hands that file to both the browser `context` and the `request` fixture. Only cookies are
+  saved (the LMS session is the httpOnly `dojo_session`; no localStorage).
 
 ## Specs and fixtures
 
-- Import from `@fixtures` / `@data/*`. Fixtures: `app` (UI + `app.api` + `app.services`, cookies shared with the
-  browser) or `api` + `services` (API only). `test.use({ userToLogin: users.student })` starts signed in.
+- Import from `@fixtures` / `@data/*`. Fixtures: `app` (UI + `app.api` + `app.services` built on `page.request`, so
+  cookies are shared with the browser both ways) or `api` + `services` (API only, own `request` context with its own
+  cookies, no browser started). Don't mix `app` and `api` in one test: they are two separate sessions.
+  `test.use({ userToLogin: users.student })` starts both signed in.
 - API specs live in `tests/lms/api/`, tagged `@api` (project `api`, no browser), and assert on the response in the test.
   UI specs live in `tests/lms/e2e/`, tagged `@e2e`.
 - A test that changes a student's state (enrollments, homework, progress) uses its own student: fixture `newStudent`
