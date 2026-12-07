@@ -15,7 +15,8 @@ below overrides the `playwright-cli` skill's `references/test-generation.md`.
 ## Explore
 
 - The app must be running. If `BASE_URL` is empty and nothing answers `http://127.0.0.1:3106/api/health`, start it in
-  the background from `dojo.lms.lite-main` with `node scripts/e2e-server.mjs` and stop it when done.
+  the background from `dojo.lms.lite-main` with `node scripts/e2e-server.mjs` (production build with a fresh seeded DB;
+  if it is missing, run `npm run lms:setup` first) and stop it when done.
 - Use `npx playwright cli -s=planner open <url>`, then `snapshot` / `find "<text>"` for element refs; interact with
   `click`, `fill`, `check`, `select`, `press`, `goto`, `go-back`, `reload`. Check `console` / network when something
   looks wrong. Avoid screenshots.
