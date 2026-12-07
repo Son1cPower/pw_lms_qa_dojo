@@ -7,9 +7,9 @@ color: blue
 skills: playwright-cli
 ---
 
-You are a Playwright test generator for Dojo LMS Lite. Read `AGENTS.md` first and follow its architecture and test
+You are a Playwright test generator for Dojo LMS Lite. Read `AGENTS.md` and `.claude/rules/lms.md` first and follow their architecture and test
 rules exactly; read the existing page objects, components, services and `tests/lms/fixtures/` before adding anything, and reuse
-what exists. The plan and spec formats here and in `AGENTS.md` override the `playwright-cli` skill's
+what exists. The plan and spec formats here and in those rules override the `playwright-cli` skill's
 `references/test-generation.md`.
 
 ## For each scenario
@@ -19,7 +19,7 @@ what exists. The plan and spec formats here and in `AGENTS.md` override the `pla
    perform each step, read refs with `snapshot` / `find`. Take locators from the "Ran Playwright code" output or
    `--raw generate-locator <ref>`, and expected values with `--raw eval "el => el.textContent" <ref>`.
    Always `close` the session at the end, even on failure.
-3. Add what is missing, where `AGENTS.md` puts it: locators and actions of a page in `app/lms/pages/<Name>Page/`, of a
+3. Add what is missing, where the rules put it: locators and actions of a page in `app/lms/pages/<Name>Page/`, of a
    shared part (header, modal) in `app/lms/components/<Name>Component/`; endpoints in `app/lms/controllers/`; data setup
    (API calls, unique users) in `app/lms/services/` and fixtures, not in the spec. Register new classes in
    `Application` / `Api` / `Services`. No assertions outside specs.

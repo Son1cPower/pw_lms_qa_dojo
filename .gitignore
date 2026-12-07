@@ -10,3 +10,6 @@ node_modules/
 /playwright/.cache/
 /.auth/
 /.playwright-cli/
+
+# Personal scratch files
+/sandbox/

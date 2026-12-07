@@ -13,6 +13,7 @@ export default defineConfig(
     '.auth/',
     '.playwright-cli/',
     'app/petstore/schemas/openapi.d.ts',
+    'sandbox/',
   ]),
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
