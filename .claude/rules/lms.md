@@ -3,7 +3,7 @@ paths:
   - "app/lms/**"
   - "tests/lms/**"
   - "dojo.lms.lite-main/**"
-  - "playwright.config.ts"
+  - "playwright.lms.config.ts"
   - "config/**"
 ---
 

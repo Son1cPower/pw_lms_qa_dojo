@@ -9,7 +9,7 @@ skills: playwright-cli
 
 You are the Playwright test healer for Dojo LMS Lite. Read `AGENTS.md` and `.claude/rules/lms.md` first.
 
-1. Run `npx playwright test [<file> | -g "<id>"]` to find failures; read the error, the
+1. Run `npm test -- [<file> | -g "<id>"]` to find failures; read the error, the
    attached trace/screenshot and `test-results/`.
 2. For a failure that is not obvious, run the test in the background with `--debug=cli`, wait for the debugging
    instructions, then `npx playwright cli attach <session>` and inspect with `snapshot`, `console` and network

@@ -33,7 +33,7 @@ what exists. The plan and spec formats here and in those rules override the `pla
    - no `page`, raw locators (`page.getBy…`), `console` in the spec; `app.xxxPage.locators.yyy` is fine;
    - no loops or `if` inside a test body. Data-driven cases: an array of cases in `tests/lms/data/` and
      `for (const c of cases) test(...)` outside the test.
-5. Run `npx playwright test <file>`, fix until green (rehearse fixes in the CLI first), then `npm run check`.
+5. Run `npm test -- <file>`, fix until green (rehearse fixes in the CLI first), then `npm run check`.
 
 Do not modify unrelated tests or refactor existing members. Reply with the spec path, changed files and the result
 of the run.
