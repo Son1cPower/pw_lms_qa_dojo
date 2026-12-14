@@ -19,5 +19,8 @@ paths:
   `componentSchema('Pet')` for a model without an operation. Types (`Pet`, `paths`) are generated into
   `openapi.d.ts` by `openapi-typescript` (part of `petstore:spec`); never write them by hand.
 - Test IDs `[PET-0001] …`, tags `@api` + area (`@pet`, `@store`, `@user`).
+- New endpoint: method in the area's controller (`PetController`, or a new `<Area>Controller` added to `PetstoreApi`),
+  check its body with `responseSchema(...)` in the spec. New resource type: `build<Name>Data()` in `tests/petstore/data/`
+  and a fixture like `newPetData` that deletes it after `use`.
 - Data is shared with the whole internet: use `newPetData` (unique id, deleted after the test), assert only on own
   records, never on whole lists.

@@ -66,3 +66,16 @@ Code in `app/lms/`, tests in `tests/lms/` (`api/`, `e2e/`, `fixtures/`, `data/`)
   `test.use({ ignoredConsoleErrors: [{ message: /status of 401/, reason }] })`; global ones in
   `tests/lms/data/consoleErrors.ts`. A rule can be limited to a source with `url`. Per test:
   `test.use({ failOnConsoleErrors: 'own-domain' })`.
+
+## Writing a new test
+
+1. Behaviour, status codes and request fields: `dojo.lms.lite-main/docs/documentation/lms.md`. UI text is Ukrainian:
+   take it verbatim from the running app (`playwright-cli` skill) or `dojo.lms.lite-main/src/`, never translate.
+2. Take the next free ID (see `AGENTS.md`); pick `tests/lms/api/<area>/` or `tests/lms/e2e/<area>/`.
+3. Data the test needs (course, chapter, exercise, enrollment) is created via API in a fixture and removed after
+   `use`. Admin-only data: controller method (`app/lms/controllers/`) → service method with `toBeOK`
+   (`app/lms/services/`) → fixture in `tests/lms/fixtures/<area>.ts` that creates it with `adminServices` and deletes
+   it in teardown (pattern: `studentToDelete` in `auth.ts`); add the file to `mergeTests` in `fixtures/index.ts`.
+   Seed courses are read-only: never enrol, edit or submit on them.
+4. Missing page or component: add it as described above and register it in `Application`.
+5. Run `npm test -- -g "<ID>"` until green, then `npm run check`.
