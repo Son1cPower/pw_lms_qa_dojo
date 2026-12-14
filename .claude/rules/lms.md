@@ -61,6 +61,9 @@ Code in `app/lms/`, tests in `tests/lms/` (`api/`, `e2e/`, `fixtures/`, `data/`)
   (registered via API, unique email) and `test.use({ userToLogin: 'newStudent' })` to start signed in as it; it is
   deleted after the test via `adminServices` (worker-scoped admin API, cached session). Seeded `users.student` only for
   read-only checks. A user the test creates itself (e.g. through the sign-up form): push its id to `userIdsToDelete`.
+- Courses: fixture `newCourse` (`tests/lms/fixtures/courses.ts`) — published course with a unique title, created and
+  deleted by `adminServices` (deleting a course cascades its chapters and enrollments). Data: `buildCourseData()` in
+  `tests/lms/data/courses.ts`.
 - Browser errors from all tabs are attached to the report (`FAIL_ON_CONSOLE_ERRORS` = `off` | `all-domains` (default) |
   `own-domain` picks which ones fail a test). Expected ones (e.g. 401 in a wrong-password test):
   `test.use({ ignoredConsoleErrors: [{ message: /status of 401/, reason }] })`; global ones in
