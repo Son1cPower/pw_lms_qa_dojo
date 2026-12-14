@@ -3,11 +3,13 @@ import { Api } from '@controllers';
 import { Services } from '@services';
 import { DashboardPage } from './pages/DashboardPage/DashboardPage';
 import { SignInPage } from './pages/SignInPage/SignInPage';
+import { SignUpPage } from './pages/SignUpPage/SignUpPage';
 
 export class Application {
   readonly api: Api;
   readonly services: Services;
   readonly signInPage: SignInPage;
+  readonly signUpPage: SignUpPage;
   readonly dashboardPage: DashboardPage;
 
   constructor(page: Page) {
@@ -15,6 +17,7 @@ export class Application {
     this.api = new Api(page.request);
     this.services = new Services(this.api);
     this.signInPage = new SignInPage(page);
+    this.signUpPage = new SignUpPage(page);
     this.dashboardPage = new DashboardPage(page);
   }
 }

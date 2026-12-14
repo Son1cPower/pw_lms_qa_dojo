@@ -43,14 +43,14 @@ export default defineConfig(
       'playwright/no-raw-locators': 'error',
       'playwright/expect-expect': 'error',
       // Locators come from page objects; no console in specs. Loops are allowed only outside test bodies
-      // (data-driven `for (const c of cases) test(...)`).
+      // (data-driven `for (const testCase of cases) test(...)`).
       'no-restricted-syntax': [
         'error',
         {
           selector:
             "CallExpression:matches([callee.name='test'], [callee.object.name='test'][callee.property.name=/^(step|beforeEach|afterEach|beforeAll|afterAll|fixme|skip|fail|slow|only)$/]) :matches(ForStatement, ForOfStatement, ForInStatement, WhileStatement, DoWhileStatement)",
           message:
-            'No loops inside a test; for data-driven tests loop over cases outside: for (const c of cases) test(...).',
+            'No loops inside a test; for data-driven tests loop over cases outside: for (const testCase of cases) test(...).',
         },
         {
           selector: 'NewExpression[callee.name=/(Page|Application|Api|Controller|Services?)$/]',

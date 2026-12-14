@@ -1,21 +1,25 @@
-import { request, test as base } from '@playwright/test';
+import { request, test as base, type APIRequestContext } from '@playwright/test';
 import { Api } from '@controllers';
 import { env } from '@config/env';
 import { buildStudentData, users, type Credentials, type RegisteredUser } from '@data/users';
 import { AuthService, Services } from '@services';
 import { getStorageState } from '@utils/storageState';
 
+type StorageState = Awaited<ReturnType<APIRequestContext['storageState']>>;
+type StudentRegistration = { student: RegisteredUser; state: StorageState };
+
 type AuthFixtures = {
   userToLogin: Credentials | 'newStudent' | undefined;
   newStudent: RegisteredUser;
-  studentToDelete: { current?: RegisteredUser };
+  registerNewStudent: () => Promise<StudentRegistration>;
+  userIdsToDelete: string[];
 };
 
 type AdminFixtures = {
   adminServices: Services;
 };
 
-async function registerStudent() {
+async function registerStudent(): Promise<StudentRegistration> {
   const api = await request.newContext({ baseURL: env.APP_URL });
   try {
     const student = await new AuthService(new Api(api)).signUp(buildStudentData());
@@ -39,24 +43,29 @@ export const test = base.extend<AuthFixtures, AdminFixtures>({
     { scope: 'worker' },
   ],
 
-  studentToDelete: async ({ adminServices }, use) => {
-    const holder: { current?: RegisteredUser } = {};
-    await use(holder);
-    if (holder.current) await adminServices.users.delete(holder.current.id);
+  userIdsToDelete: async ({ adminServices }, use) => {
+    const ids: string[] = [];
+    await use(ids);
+    for (const id of ids) await adminServices.users.delete(id);
   },
 
-  storageState: async ({ userToLogin, storageState, studentToDelete }, use) => {
-    if (userToLogin === 'newStudent') {
-      const { student, state } = await registerStudent();
-      studentToDelete.current = student;
-      await use(state);
-    } else {
-      await use(userToLogin ? await getStorageState(userToLogin) : storageState);
-    }
+  registerNewStudent: async ({ userIdsToDelete }, use) => {
+    let registration: Promise<StudentRegistration> | undefined;
+    await use(
+      () =>
+        (registration ??= registerStudent().then((result) => {
+          userIdsToDelete.push(result.student.id);
+          return result;
+        })),
+    );
   },
 
-  newStudent: async ({ storageState: _, studentToDelete }, use) => {
-    studentToDelete.current ??= (await registerStudent()).student;
-    await use(studentToDelete.current);
+  storageState: async ({ userToLogin, storageState, registerNewStudent }, use) => {
+    if (userToLogin === 'newStudent') await use((await registerNewStudent()).state);
+    else await use(userToLogin ? await getStorageState(userToLogin) : storageState);
+  },
+
+  newStudent: async ({ registerNewStudent }, use) => {
+    await use((await registerNewStudent()).student);
   },
 });

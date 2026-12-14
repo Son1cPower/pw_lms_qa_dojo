@@ -60,7 +60,7 @@ Code in `app/lms/`, tests in `tests/lms/` (`api/`, `e2e/`, `fixtures/`, `data/`)
 - A test that changes a student's state (enrollments, homework, progress) uses its own student: fixture `newStudent`
   (registered via API, unique email) and `test.use({ userToLogin: 'newStudent' })` to start signed in as it; it is
   deleted after the test via `adminServices` (worker-scoped admin API, cached session). Seeded `users.student` only for
-  read-only checks.
+  read-only checks. A user the test creates itself (e.g. through the sign-up form): push its id to `userIdsToDelete`.
 - Browser errors from all tabs are attached to the report (`FAIL_ON_CONSOLE_ERRORS` = `off` | `all-domains` (default) |
   `own-domain` picks which ones fail a test). Expected ones (e.g. 401 in a wrong-password test):
   `test.use({ ignoredConsoleErrors: [{ message: /status of 401/, reason }] })`; global ones in
@@ -75,7 +75,7 @@ Code in `app/lms/`, tests in `tests/lms/` (`api/`, `e2e/`, `fixtures/`, `data/`)
 3. Data the test needs (course, chapter, exercise, enrollment) is created via API in a fixture and removed after
    `use`. Admin-only data: controller method (`app/lms/controllers/`) → service method with `toBeOK`
    (`app/lms/services/`) → fixture in `tests/lms/fixtures/<area>.ts` that creates it with `adminServices` and deletes
-   it in teardown (pattern: `studentToDelete` in `auth.ts`); add the file to `mergeTests` in `fixtures/index.ts`.
+   it in teardown (pattern: `userIdsToDelete` in `auth.ts`); add the file to `mergeTests` in `fixtures/index.ts`.
    Seed courses are read-only: never enrol, edit or submit on them.
 4. Missing page or component: add it as described above and register it in `Application`.
 5. Run `npm test -- -g "<ID>"` until green, then `npm run check`.
