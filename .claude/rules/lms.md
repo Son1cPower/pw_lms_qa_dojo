@@ -14,8 +14,10 @@ Code in `app/lms/`, tests in `tests/lms/` (`api/`, `e2e/`, `fixtures/`, `data/`)
 
 ## App under test
 
-- `TEST_ENV` = `local` (default) | `stage` | `integration` picks `.env.<TEST_ENV>` (template: `.env.example`;
-  CI sets the same vars as secrets). Run: `npm test`, `npm run test:stage`, `npm run test:integration`.
+- `TEST_ENV` = `local` (default) | `stage` | `integration` picks `.env.<TEST_ENV>` (template: `.env.example`).
+  Run: `npm test`, `npm run test:stage`, `npm run test:integration`. CI (`.github/workflows/playwright.yml`, every
+  push + manual run with `project` / `grep` inputs) runs `npm run check`, builds the LMS and runs `local` with the
+  committed `.env.local`; the HTML report is the `playwright-report-lms` artifact.
 - `local` without `BASE_URL`: Playwright starts the LMS production build on `127.0.0.1:3106` with a throwaway
   seeded DB (first run and after LMS updates: `npm run lms:setup`); with `BASE_URL`: an already running LMS.
   `stage` / `integration` require `BASE_URL`. Credentials have no defaults. Sessions are cached in `.auth/<TEST_ENV>/`.
@@ -37,7 +39,8 @@ Code in `app/lms/`, tests in `tests/lms/` (`api/`, `e2e/`, `fixtures/`, `data/`)
   (modal: `getByRole('dialog')`). The header is on every page: `app.xxxPage.header` (created in `BasePage`).
 - The LMS has no HTML modals: delete/revoke buttons ask with the native `window.confirm`. Handle it with
   `ConfirmDialogComponent.answer('accept' | 'dismiss', () => button.click())` (returns the dialog text), composed into
-  the page that owns the button (see `AdminCourseEditPage.deleteCourse`).
+  the page that owns the button (see `AdminCourseEditPage.deleteCourse`). It takes the `Page`, not a root `Locator`:
+  a native dialog has no DOM.
 - In a class, a field can't use a constructor parameter (`this.page`, `this.root`): TS2729. Fields work in subclasses
   of `BasePage` / `BaseLocator` / `BaseComponent`; in the base class itself assign in the constructor.
 
@@ -59,15 +62,15 @@ Code in `app/lms/`, tests in `tests/lms/` (`api/`, `e2e/`, `fixtures/`, `data/`)
   cookies, no browser started). Don't mix `app` and `api` in one test: they are two separate sessions.
   `test.use({ userToLogin: users.student })` starts both signed in.
 - API specs live in `tests/lms/api/`, tagged `@api` (project `api`, no browser), and assert on the response in the test.
-  UI specs live in `tests/lms/e2e/`, tagged `@e2e`.
+  UI specs live in `tests/lms/e2e/`, tagged `@e2e`. Area tags in use: `@auth`, `@courses`, `@roles`, `@admin`; key
+  happy paths also get `@smoke`. Reuse them so `--grep` (and the CI `grep` input) keeps working.
 - A test that changes a student's state (enrollments, homework, progress) uses its own student: fixture `newStudent`
   (registered via API, unique email) and `test.use({ userToLogin: 'newStudent' })` to start signed in as it; it is
   deleted after the test via `adminServices` (worker-scoped admin API, cached session). Seeded `users.student` only for
   read-only checks. A user the test creates itself (e.g. through the sign-up form): push its id to `userIdsToDelete`.
 - Courses: fixture `newCourse` (`tests/lms/fixtures/courses.ts`) — published course with a unique title, created and
   deleted by `adminServices` (`deleteIfExists`: a test may delete it itself; deleting a course cascades its chapters
-  and enrollments). Data: `buildCourseData()` in
-  `tests/lms/data/courses.ts`.
+  and enrollments). Data: `buildCourseData()` in `tests/lms/data/courses.ts`.
 - Browser errors from all tabs are attached to the report (`FAIL_ON_CONSOLE_ERRORS` = `off` | `all-domains` (default) |
   `own-domain` picks which ones fail a test). Expected ones (e.g. 401 in a wrong-password test):
   `test.use({ ignoredConsoleErrors: [{ message: /status of 401/, reason }] })`; global ones in

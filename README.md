@@ -35,6 +35,7 @@ Tests still start their own LMS on port 3106. To run them against this one inste
 | --------------------------- | -------------------------------------------- |
 | `npm test`                  | all tests on the local LMS                   |
 | `npm test -- -g "E2E-0001"` | one LMS test by ID                           |
+| `npm test -- -g "@smoke"`   | LMS tests by tag                             |
 | `npm run test:ui`           | Playwright UI mode                           |
 | `npm run report`            | open the last HTML report                    |
 | `npm run test:stage`        | tests against stage (needs `.env.stage`)     |
@@ -43,5 +44,11 @@ Tests still start their own LMS on port 3106. To run them against this one inste
 | `npm run test:petstore`     | Petstore API tests (no LMS needed)           |
 | `npm run petstore:spec`     | refresh the Petstore openapi.json and types  |
 | `npm run report:petstore`   | open the last Petstore HTML report           |
+
+## CI
+
+GitHub Actions runs the checks and the LMS tests on every push. The HTML report is the `playwright-report-lms`
+artifact of the run. A manual run (Actions → Playwright tests → Run workflow) can pick `api` / `e2e-chromium` and a
+`grep` filter such as `@smoke` or `API-0002`.
 
 Project conventions are in [AGENTS.md](AGENTS.md); suite rules in `.claude/rules/`.
