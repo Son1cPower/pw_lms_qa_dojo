@@ -1,6 +1,6 @@
 import { BaseLocator } from '../BaseLocator';
 
-export class CoursePageLocators extends BaseLocator {
+export class CourseDetailsPageLocators extends BaseLocator {
   readonly heading = this.baseLocator.getByRole('heading', { level: 1 });
   readonly enrollButton = this.baseLocator.getByRole('button', { name: 'Записатися на курс' });
   readonly enrolledMessage = this.baseLocator.getByText('Ви записані на курс.');
