@@ -8,6 +8,7 @@ Playwright tests for two applications, each with its own code, tests and rules:
 | Petstore | `app/petstore/` | `tests/petstore/` | `.claude/rules/petstore.md`              |
 
 Shared code: `utils/` (`@utils/*`: `step`, `retryOn429`, `storageState`), `config/` (`@config/*`, LMS env).
+CI: `.github/workflows/playwright.yml` runs `npm run check` and the LMS suite on every push (Petstore is not in CI).
 
 ## Common rules
 
