@@ -1,4 +1,9 @@
 name: Playwright tests
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch'
+  && format('{0} · {1}{2}', inputs.label || 'Manual run', inputs.project,
+  inputs.grep && format(' · {0}', inputs.grep) || '')
+  || '' }}
 
 on:
   push:
@@ -13,9 +18,13 @@ on:
         description: 'Only tests whose title or tag matches, e.g. @smoke, @roles, E2E-0008 (empty = all)'
         type: string
         default: ''
+      label:
+        description: 'Name for this run in the Actions list, e.g. "Check roles after fix" (optional)'
+        type: string
+        default: ''
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || 'push' }}
   cancel-in-progress: true
 
 jobs:
