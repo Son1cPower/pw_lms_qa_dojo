@@ -1,0 +1,65 @@
+name: Playwright tests
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Which tests to run
+        type: choice
+        options: [all, api, e2e-chromium]
+        default: all
+      grep:
+        description: 'Only tests whose title or tag matches, e.g. @smoke, @roles, E2E-0008 (empty = all)'
+        type: string
+        default: ''
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lms:
+    name: LMS tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            dojo.lms.lite-main/package-lock.json
+
+      - name: Install dependencies and Chromium
+        run: |
+          npm ci
+          npx playwright install-deps chromium
+
+      - name: Types, lint and formatting
+        run: npm run check
+
+      - name: Install and build the LMS
+        run: npm run lms:setup
+
+      - name: Run tests
+        env:
+          PROJECT: ${{ inputs.project }}
+          GREP: ${{ inputs.grep }}
+        run: |
+          args=()
+          if [ -n "$PROJECT" ] && [ "$PROJECT" != "all" ]; then args+=(--project "$PROJECT"); fi
+          if [ -n "$GREP" ]; then args+=(--grep "$GREP"); fi
+          echo "npm test -- ${args[*]}"
+          npm test -- "${args[@]}"
+
+      - name: Upload HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-lms
+          path: playwright-report/lms/
+          retention-days: 14

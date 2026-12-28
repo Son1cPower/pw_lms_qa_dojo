@@ -1,11 +1,11 @@
 import { step } from '@utils/step';
 import { BasePage } from '../BasePage';
-import { CoursesPageLocators } from './CoursesPageLocators';
+import { CourseCatalogPageLocators } from './CourseCatalogPageLocators';
 
-export class CoursesPage extends BasePage {
+export class CourseCatalogPage extends BasePage {
   readonly url = '/courses';
 
-  readonly locators = new CoursesPageLocators(this.page.getByRole('main'));
+  readonly locators = new CourseCatalogPageLocators(this.page.getByRole('main'));
 
   @step()
   async search(query: string) {

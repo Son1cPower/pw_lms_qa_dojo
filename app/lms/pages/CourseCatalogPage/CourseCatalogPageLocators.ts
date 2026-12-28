@@ -1,6 +1,6 @@
 import { BaseLocator } from '../BaseLocator';
 
-export class CoursesPageLocators extends BaseLocator {
+export class CourseCatalogPageLocators extends BaseLocator {
   readonly heading = this.baseLocator.getByRole('heading', { name: 'Курси', level: 1 });
   readonly searchInput = this.baseLocator.getByRole('searchbox', { name: 'Пошук' });
   readonly searchButton = this.baseLocator.getByRole('button', { name: 'Знайти' });

@@ -9,6 +9,6 @@ export const test = authTest.extend<CourseFixtures>({
   newCourse: async ({ adminServices }, use) => {
     const course = await adminServices.courses.create(buildCourseData());
     await use(course);
-    await adminServices.courses.delete(course.id);
+    await adminServices.courses.deleteIfExists(course.id);
   },
 });

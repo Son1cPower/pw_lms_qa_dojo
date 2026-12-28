@@ -35,6 +35,9 @@ Code in `app/lms/`, tests in `tests/lms/` (`api/`, `e2e/`, `fixtures/`, `data/`)
 - Components (parts shared by pages: header, modals) in `app/lms/components/<Name>Component/` with the same
   `<Name>Component.ts` + `<Name>ComponentLocators.ts` split; they extend `BaseComponent` and get their root `Locator`
   (modal: `getByRole('dialog')`). The header is on every page: `app.xxxPage.header` (created in `BasePage`).
+- The LMS has no HTML modals: delete/revoke buttons ask with the native `window.confirm`. Handle it with
+  `ConfirmDialogComponent.answer('accept' | 'dismiss', () => button.click())` (returns the dialog text), composed into
+  the page that owns the button (see `AdminCourseEditPage.deleteCourse`).
 - In a class, a field can't use a constructor parameter (`this.page`, `this.root`): TS2729. Fields work in subclasses
   of `BasePage` / `BaseLocator` / `BaseComponent`; in the base class itself assign in the constructor.
 
@@ -62,7 +65,8 @@ Code in `app/lms/`, tests in `tests/lms/` (`api/`, `e2e/`, `fixtures/`, `data/`)
   deleted after the test via `adminServices` (worker-scoped admin API, cached session). Seeded `users.student` only for
   read-only checks. A user the test creates itself (e.g. through the sign-up form): push its id to `userIdsToDelete`.
 - Courses: fixture `newCourse` (`tests/lms/fixtures/courses.ts`) — published course with a unique title, created and
-  deleted by `adminServices` (deleting a course cascades its chapters and enrollments). Data: `buildCourseData()` in
+  deleted by `adminServices` (`deleteIfExists`: a test may delete it itself; deleting a course cascades its chapters
+  and enrollments). Data: `buildCourseData()` in
   `tests/lms/data/courses.ts`.
 - Browser errors from all tabs are attached to the report (`FAIL_ON_CONSOLE_ERRORS` = `off` | `all-domains` (default) |
   `own-domain` picks which ones fail a test). Expected ones (e.g. 401 in a wrong-password test):

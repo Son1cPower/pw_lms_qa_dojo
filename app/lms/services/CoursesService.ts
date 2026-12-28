@@ -15,8 +15,8 @@ export class CoursesService {
   }
 
   @step()
-  async delete(courseId: string) {
+  async deleteIfExists(courseId: string) {
     const response = await this.api.courses.delete(courseId);
-    await expect(response, `API delete course ${courseId}`).toBeOK();
+    expect([200, 404], `API delete course ${courseId}`).toContain(response.status());
   }
 }

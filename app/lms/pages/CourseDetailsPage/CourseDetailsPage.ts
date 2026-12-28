@@ -1,11 +1,11 @@
 import { step } from '@utils/step';
 import { BasePage } from '../BasePage';
-import { CoursePageLocators } from './CoursePageLocators';
+import { CourseDetailsPageLocators } from './CourseDetailsPageLocators';
 
-export class CoursePage extends BasePage {
+export class CourseDetailsPage extends BasePage {
   readonly url = '/courses/';
 
-  readonly locators = new CoursePageLocators(this.page.getByRole('main'));
+  readonly locators = new CourseDetailsPageLocators(this.page.getByRole('main'));
 
   urlOf(courseId: string) {
     return `${this.url}${courseId}`;
